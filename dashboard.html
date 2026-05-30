@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Silent Struggle</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">💜</div>
+                <span>Silent Struggle</span>
+            </a>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="feed.html" class="nav-link">Community</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="chatbot.html" class="nav-link">AI Support</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><button onclick="AuthService.logout()" class="nav-link">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="dashboard-page">
+                <div class="dashboard-header">
+                    <h1><span class="gradient-text">Your Wellness Dashboard</span></h1>
+                    <p style="color: var(--text-secondary);">Track your emotional journey and discover patterns</p>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="total-entries">0</div>
+                        <div class="stat-label">Total Check-ins</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="most-frequent">-</div>
+                        <div class="stat-label">Most Frequent Mood</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="positivity-rate">0%</div>
+                        <div class="stat-label">Positivity Rate</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stress-rate">0%</div>
+                        <div class="stat-label">Stress Level</div>
+                    </div>
+                    <div class="stat-card glass-card streak-card">
+                        <div id="streak-display">
+                            <div class="streak-number" id="current-streak">0</div>
+                            <div class="streak-label">Day Streak</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card glass-card">
+                        <h3>📊 Weekly Check-ins</h3>
+                        <div class="chart-container">
+                            <canvas id="weekly-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card glass-card">
+                        <h3>🥧 Emotion Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="pie-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card glass-card calendar-card">
+                        <h3>📅 Mood Calendar</h3>
+                        <div id="mood-calendar"></div>
+                    </div>
+                    
+                    <div class="chart-card glass-card">
+                        <h3>📈 30-Day Mood Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="line-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Moods -->
+                <div class="glass-card recent-moods-card">
+                    <h3>🕐 Recent Check-ins</h3>
+                    <div id="recent-moods"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js)"></script>
+    <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/chart.js)"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

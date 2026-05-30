@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silent Struggle | Anonymous Mental Wellness Support</title>
+    <meta name="description" content="A safe, anonymous platform for emotional support, mood tracking, and mental wellness resources for students and young people.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap)" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">💜</div>
+                <span>Silent Struggle</span>
+            </a>
+            
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="feed.html" class="nav-link user-link">Community</a></li>
+                <li><a href="dashboard.html" class="nav-link user-link">Dashboard</a></li>
+                <li><a href="chatbot.html" class="nav-link user-link">AI Support</a></li>
+                <li><a href="help.html" class="nav-link">Help</a></li>
+                <li><a href="login.html" class="nav-link auth-link">Login</a></li>
+                <li><a href="signup.html" class="nav-link btn btn-primary auth-link">Get Started</a></li>
+                <li><a href="profile.html" class="nav-link user-link">Profile</a></li>
+                <li><a href="settings.html" class="nav-link user-link">Settings</a></li>
+                <li><button onclick="AuthService.logout()" class="nav-link user-link">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>🌟</span>
+                    <span>Your Safe Space for Mental Wellness</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    You're Not Alone in Your
+                    <span class="gradient-text">Silent Struggle</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    A supportive, anonymous platform where you can express your feelings,
+                    track your emotional journey, and connect with a caring community.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="#mood-check" class="btn btn-primary">
+                        Check Your Mood
+                        <span>→</span>
+                    </a>
+                    <a href="feed.html" class="btn btn-secondary">
+                        Join Community
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Quote -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="glass-card" id="daily-quote">
+                <!-- Quote inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Mood Check Section -->
+    <section class="mood-section section" id="mood-check">
+        <div class="container">
+            <div class="glass-card mood-card">
+                <h2 class="gradient-text" style="text-align: center; margin-bottom: var(--spacing-lg);">
+                    How are you feeling right now?
+                </h2>
+                
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: var(--spacing-xl);">
+                    Express yourself freely. This is your safe space — no judgment, only support.
+                </p>
+                
+                <div class="mood-input-wrapper">
+                    <textarea 
+                        id="mood-input" 
+                        placeholder="Share what's on your mind... I'm feeling..."
+                        maxlength="1000"
+                    ></textarea>
+                </div>
+                
+                <div class="mood-actions">
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <span>✨</span>
+                        Analyze My Feelings
+                    </button>
+                </div>
+            </div>
+            
+            <div id="emotion-results"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">
+                Your Mental Wellness Toolkit
+            </h2>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Mood Tracking</h3>
+                    <p>Track your emotional patterns with our intelligent analysis system and visualize your mental wellness journey.</p>
+                </div>
+                
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Anonymous Community</h3>
+                    <p>Share your feelings anonymously and receive support from others who understand what you're going through.</p>
+                </div>
+                
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Support Chat</h3>
+                    <p>Get immediate emotional support from our compassionate AI chatbot, available 24/7 whenever you need it.</p>
+                </div>
+                
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Insights Dashboard</h3>
+                    <p>Visualize your emotional trends with interactive charts and discover patterns in your mental wellness.</p>
+                </div>
+                
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🧘</div>
+                    <h3>Breathing Exercises</h3>
+                    <p>Guided breathing exercises and meditation tools to help you find calm in stressful moments.</p>
+                </div>
+                
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">🆘</div>
+                    <h3>Crisis Resources</h3>
+                    <p>Immediate access to helplines and professional resources when you need more support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: var(--spacing-2xl); color: var(--text-muted);">
+        <p>💜 Silent Struggle — You matter. Your feelings matter.</p>
+        <p style="margin-top: var(--spacing-sm); font-size: 0.875rem;">
+            If you're in crisis, please call <strong>988</strong> (Suicide & Crisis Lifeline)
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js)"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

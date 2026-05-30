@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Silent Struggle</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">💜</div>
+                <span>Silent Struggle</span>
+            </a>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="feed.html" class="nav-link">Community</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><a href="settings.html" class="nav-link active">Settings</a></li>
+                <li><button onclick="AuthService.logout()" class="nav-link">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="settings-page">
+                <h1 style="margin-bottom: var(--spacing-xl);"><span class="gradient-text">Settings</span></h1>
+                
+                <!-- Appearance -->
+                <div class="glass-card settings-section">
+                    <h3>🎨 Appearance</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Dark Mode</h4>
+                            <p>Use dark theme for better comfort</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dark-mode-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Theme Color</h4>
+                            <p>Choose your accent color</p>
+                        </div>
+                    </div>
+                    <div class="theme-options">
+                        <button class="theme-option active" data-theme="purple"></button>
+                        <button class="theme-option" data-theme="blue"></button>
+                        <button class="theme-option" data-theme="green"></button>
+                        <button class="theme-option" data-theme="pink"></button>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="glass-card settings-section">
+                    <h3>🔔 Notifications</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Push Notifications</h4>
+                            <p>Get daily reminders to check in</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifications-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Audio -->
+                <div class="glass-card settings-section">
+                    <h3>🎵 Audio</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Background Music</h4>
+                            <p>Play calming ambient music</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="music-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Account -->
+                <div class="glass-card settings-section">
+                    <h3>👤 Account</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Logout</h4>
+                            <p>Sign out of your account</p>
+                        </div>
+                        <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+                
+                <!-- Danger Zone -->
+                <div class="danger-zone settings-section">
+                    <h3>⚠️ Danger Zone</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Reset Data</h4>
+                            <p>Clear all your mood entries and posts</p>
+                        </div>
+                        <button id="reset-data-btn" class="btn btn-danger">Reset</button>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Delete Account</h4>
+                            <p>Permanently delete your account</p>
+                        </div>
+                        <button id="delete-account-btn" class="btn btn-danger">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="[soundhelix.com](https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3)" type="audio/mpeg">
+    </audio>
+
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js)"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

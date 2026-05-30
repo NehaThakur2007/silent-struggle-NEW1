@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Silent Struggle</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">💜</div>
+                <span>Silent Struggle</span>
+            </a>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="feed.html" class="nav-link">Community</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="chatbot.html" class="nav-link">AI Support</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+                <li><a href="settings.html" class="nav-link">Settings</a></li>
+                <li><button onclick="AuthService.logout()" class="nav-link">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="profile-page">
+                <!-- Profile Header -->
+                <div class="glass-card profile-header-card">
+                    <div id="profile-avatar">?</div>
+                    <div class="profile-info">
+                        <h2 id="profile-username">Loading...</h2>
+                        <p id="join-date">-</p>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-grid" style="margin-top: var(--spacing-xl);">
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stat-checkins">0</div>
+                        <div class="stat-label">Check-ins</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stat-posts">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stat-positive">0</div>
+                        <div class="stat-label">Happy Days</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="stat-common">-</div>
+                        <div class="stat-label">Common Mood</div>
+                    </div>
+                </div>
+                
+                <!-- Badges -->
+                <div class="glass-card badges-section" style="margin-top: var(--spacing-xl);">
+                    <h3 style="margin-bottom: var(--spacing-lg);">🏆 Badges</h3>
+                    <div id="badges-container"></div>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="glass-card achievements-section" style="margin-top: var(--spacing-xl);">
+                    <h3 style="margin-bottom: var(--spacing-lg);">✨ Achievements</h3>
+                    <div id="achievements-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js)"></script>
+    <script src="[gstatic.com](https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js)"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
